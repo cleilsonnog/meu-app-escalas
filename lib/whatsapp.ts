@@ -22,12 +22,8 @@ export async function sendWhatsAppMessage({
         "Content-Type": "application/json; charset=UTF-8",
         apikey: process.env.EVOLUTION_API_KEY!,
       },
-      body: JSON.stringify({
-        number: formattedPhone,
-        textMessage: {
-          text: message, // Ajustado para o padrão da v1.8.7
-        },
-      }),
+      // Evolution API v2: { number, text }
+      body: JSON.stringify({ number: formattedPhone, text: message }),
     },
   );
 
